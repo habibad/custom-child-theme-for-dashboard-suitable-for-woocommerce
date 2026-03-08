@@ -1,0 +1,1237 @@
+/*
+ Theme Name:   Milan Child Theme
+ Theme URI:    https://milanbridal.com
+ Description:  Milan Bridal Astra Child Theme with Custom Dashboard
+ Author:        Milan
+ Template:     astra
+ Version:      1.0.0
+ Text Domain:  milan-child
+*/
+
+/* =========================================
+   CSS Variables - Milan Brand
+   ========================================= */
+:root {
+  --milan-teal:       #1a4745;
+  --milan-teal-dark:  #133533;
+  --milan-teal-light: #245c59;
+  --milan-gold:       #c9a96e;
+  --milan-gold-light: #dfc08e;
+  --milan-white:      #ffffff;
+  --milan-off-white:  #f9f7f4;
+  --milan-gray-100:   #f4f4f4;
+  --milan-gray-200:   #e8e8e8;
+  --milan-gray-400:   #aaaaaa;
+  --milan-gray-600:   #666666;
+  --milan-text:       #222222;
+  --milan-error:      #c0392b;
+  --milan-success:    #27ae60;
+  --radius-sm:        6px;
+  --radius-md:        10px;
+  --radius-lg:        16px;
+  --shadow-sm:        0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md:        0 4px 20px rgba(0,0,0,0.12);
+  --shadow-lg:        0 8px 40px rgba(0,0,0,0.18);
+  --font-display:     'Cormorant Garamond', 'Georgia', serif;
+  --font-body:        'Jost', 'Helvetica Neue', sans-serif;
+  --transition:       all 0.25s ease;
+}
+
+/* =========================================
+   Google Fonts Import
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap');
+
+/* =========================================
+   Global Reset for Milan Pages
+   ========================================= */
+.milan-page *,
+.milan-dashboard * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   MILAN NAVIGATION (Global)
+   ========================================= */
+.milan-nav {
+  background: var(--milan-teal);
+  padding: 0 40px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.milan-nav__left,
+.milan-nav__right {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.milan-nav__logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--milan-gold);
+  letter-spacing: 6px;
+  text-decoration: none;
+  text-transform: uppercase;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.milan-nav a {
+  color: var(--milan-white);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  opacity: 0.9;
+}
+
+.milan-nav a:hover { opacity: 1; }
+
+.milan-nav__icons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.milan-nav__icon {
+  color: var(--milan-white);
+  width: 20px;
+  height: 20px;
+  opacity: 0.85;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.milan-nav__icon:hover { opacity: 1; }
+
+/* =========================================
+   AUTH PAGES (Login / Register / ForgotPw)
+   ========================================= */
+.milan-auth-page {
+  min-height: 100vh;
+  background: var(--milan-teal);
+  display: flex;
+  flex-direction: column;
+}
+
+.milan-auth-hero {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+.milan-auth-hero__bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center 20%;
+  background-repeat: no-repeat;
+}
+
+.milan-auth-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(26,71,69,0.5) 0%, transparent 60%);
+}
+
+/* LOGIN CARD */
+.milan-login-card {
+  position: relative;
+  z-index: 2;
+  background: var(--milan-teal);
+  width: 420px;
+  min-width: 340px;
+  padding: 52px 44px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-self: flex-start;
+  margin: 60px 0 60px 60px;
+  border-radius: var(--radius-md);
+}
+
+.milan-login-card__title {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--milan-white);
+  text-align: center;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+/* FORGOT PASSWORD CARD */
+.milan-forgot-card {
+  position: relative;
+  z-index: 2;
+  background: var(--milan-teal);
+  width: 460px;
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  margin: 60px 0 60px 60px;
+  border-radius: var(--radius-md);
+  color: var(--milan-white);
+}
+
+.milan-forgot-card__title {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--milan-white);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.milan-forgot-card__desc {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+/* REGISTER PAGE */
+.milan-register-page {
+  min-height: 100vh;
+  background: var(--milan-off-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.milan-register-hero {
+  position: relative;
+  min-height: calc(100vh - 64px);
+  background-size: cover;
+  background-position: center 20%;
+}
+
+.milan-register-card {
+  position: relative;
+  z-index: 2;
+  background: rgba(255,255,255,0.97);
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 52px 60px;
+  box-shadow: var(--shadow-lg);
+}
+
+.milan-register-card__title {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--milan-text);
+  text-align: center;
+  margin-bottom: 40px;
+  letter-spacing: 0.3px;
+}
+
+/* =========================================
+   FORM ELEMENTS (Shared)
+   ========================================= */
+.milan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.milan-field label {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--milan-text);
+  letter-spacing: 0.3px;
+}
+
+.milan-field--light label {
+  color: rgba(255,255,255,0.9);
+}
+
+.milan-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid var(--milan-gray-200);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--milan-text);
+  background: var(--milan-white);
+  transition: var(--transition);
+  outline: none;
+}
+
+.milan-input:focus {
+  border-color: var(--milan-teal);
+  box-shadow: 0 0 0 3px rgba(26,71,69,0.1);
+}
+
+.milan-input::placeholder {
+  color: var(--milan-gray-400);
+  font-size: 13px;
+}
+
+/* Dark input (on teal backgrounds) */
+.milan-input--dark {
+  background: transparent;
+  border-color: rgba(255,255,255,0.3);
+  color: var(--milan-white);
+}
+
+.milan-input--dark::placeholder {
+  color: rgba(255,255,255,0.5);
+}
+
+.milan-input--dark:focus {
+  border-color: rgba(255,255,255,0.7);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.08);
+}
+
+/* Inline placeholder input (like login) */
+.milan-input--inline-label {
+  background: rgba(255,255,255,0.1);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: var(--milan-white);
+  height: 52px;
+  padding: 0 16px;
+  font-size: 14px;
+  border-radius: var(--radius-sm);
+  width: 100%;
+  margin-bottom: 12px;
+  outline: none;
+  transition: var(--transition);
+}
+
+.milan-input--inline-label::placeholder {
+  color: rgba(255,255,255,0.55);
+}
+
+.milan-input--inline-label:focus {
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.15);
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+.milan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 28px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.milan-btn--primary {
+  background: var(--milan-teal);
+  color: var(--milan-white);
+}
+
+.milan-btn--primary:hover {
+  background: var(--milan-teal-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  color: var(--milan-white);
+}
+
+.milan-btn--secondary {
+  background: var(--milan-gray-200);
+  color: var(--milan-gray-600);
+}
+
+.milan-btn--secondary:hover {
+  background: var(--milan-gray-400);
+  color: var(--milan-white);
+}
+
+.milan-btn--ghost {
+  background: transparent;
+  color: var(--milan-gold);
+  border: none;
+  padding: 0;
+  height: auto;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+.milan-btn--gold {
+  background: var(--milan-gold);
+  color: var(--milan-white);
+}
+
+.milan-btn--gold:hover {
+  background: var(--milan-gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(201,169,110,0.4);
+  color: var(--milan-white);
+}
+
+.milan-btn--full {
+  width: 100%;
+}
+
+/* Muted button on teal */
+.milan-btn--muted {
+  background: rgba(255,255,255,0.25);
+  color: var(--milan-white);
+  border: 1.5px solid rgba(255,255,255,0.3);
+}
+
+.milan-btn--muted:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* =========================================
+   FORM GRID
+   ========================================= */
+.milan-form-row {
+  display: grid;
+  gap: 20px;
+  margin-bottom: 0;
+}
+
+.milan-form-row--2 { grid-template-columns: 1fr 1fr; }
+.milan-form-row--3 { grid-template-columns: 1fr 1fr 1fr; }
+.milan-form-row--4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+.milan-form-section {
+  margin-bottom: 24px;
+}
+
+/* Checkbox */
+.milan-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 28px;
+  cursor: pointer;
+}
+
+.milan-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--milan-teal);
+  flex-shrink: 0;
+}
+
+.milan-checkbox__text {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--milan-gray-600);
+  line-height: 1.6;
+}
+
+/* Register notice text */
+.milan-auth-footer {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--milan-gray-600);
+  margin-top: 12px;
+}
+
+.milan-auth-footer--light {
+  color: rgba(255,255,255,0.7);
+}
+
+.milan-auth-footer a {
+  color: var(--milan-gold);
+  font-weight: 500;
+}
+
+.milan-forgot-link {
+  text-align: right;
+  margin-bottom: 4px;
+}
+
+.milan-forgot-link a {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: var(--milan-gold);
+  text-decoration: none;
+}
+
+.milan-new-customers {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.milan-new-customers__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--milan-white);
+  margin-bottom: 4px;
+}
+
+.milan-new-customers__sub {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 14px;
+}
+
+/* =========================================
+   NOTICES / ALERTS
+   ========================================= */
+.milan-notice {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.milan-notice--success {
+  background: #e8f8f0;
+  color: #1a6b42;
+  border-left: 4px solid var(--milan-success);
+}
+
+.milan-notice--error {
+  background: #fdf0ee;
+  color: #7a1c16;
+  border-left: 4px solid var(--milan-error);
+}
+
+.milan-notice--info {
+  background: #e8f4f8;
+  color: #1a4a6b;
+  border-left: 4px solid #3498db;
+}
+
+.milan-notice--warning {
+  background: #fef9e7;
+  color: #7a5c16;
+  border-left: 4px solid var(--milan-gold);
+}
+
+/* =========================================
+   DASHBOARD LAYOUT
+   ========================================= */
+.milan-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: var(--milan-off-white);
+  font-family: var(--font-body);
+}
+
+/* SIDEBAR */
+.milan-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--milan-teal);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.milan-sidebar__brand {
+  padding: 32px 28px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.milan-sidebar__logo {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--milan-gold);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  display: block;
+  text-decoration: none;
+  text-align: center;
+}
+
+.milan-sidebar__welcome {
+  margin-top: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.milan-sidebar__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px auto 8px;
+  font-size: 22px;
+  color: var(--milan-white);
+  border: 2px solid rgba(201,169,110,0.5);
+}
+
+.milan-sidebar__username {
+  font-size: 13.5px;
+  color: var(--milan-white);
+  text-align: center;
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+/* SIDEBAR NAV */
+.milan-sidebar__nav {
+  padding: 20px 0;
+  flex: 1;
+}
+
+.milan-sidebar__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 28px;
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  letter-spacing: 0.3px;
+  position: relative;
+}
+
+.milan-sidebar__nav-item:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--milan-white);
+  border-left-color: rgba(201,169,110,0.5);
+}
+
+.milan-sidebar__nav-item.active {
+  background: rgba(255,255,255,0.1);
+  color: var(--milan-white);
+  border-left-color: var(--milan-gold);
+  font-weight: 500;
+}
+
+.milan-sidebar__nav-item svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.milan-sidebar__nav-item.active svg,
+.milan-sidebar__nav-item:hover svg {
+  opacity: 1;
+}
+
+.milan-sidebar__divider {
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+  margin: 10px 28px;
+}
+
+.milan-sidebar__logout {
+  margin-top: auto;
+  padding: 16px 28px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* DASHBOARD MAIN */
+.milan-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.milan-main__header {
+  background: var(--milan-white);
+  padding: 20px 36px;
+  border-bottom: 1px solid var(--milan-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.milan-main__title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--milan-text);
+  letter-spacing: 0.5px;
+}
+
+.milan-main__subtitle {
+  font-size: 13px;
+  color: var(--milan-gray-600);
+  margin-top: 2px;
+}
+
+.milan-main__content {
+  padding: 32px 36px;
+  flex: 1;
+}
+
+/* =========================================
+   DASHBOARD CARDS & STATS
+   ========================================= */
+.milan-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.milan-stat-card {
+  background: var(--milan-white);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid var(--milan-gray-200);
+  position: relative;
+  overflow: hidden;
+}
+
+.milan-stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--milan-teal), var(--milan-gold));
+}
+
+.milan-stat-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.milan-stat-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: rgba(26,71,69,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  color: var(--milan-teal);
+}
+
+.milan-stat-card__icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.milan-stat-card__value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--milan-text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.milan-stat-card__label {
+  font-size: 12px;
+  color: var(--milan-gray-600);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* DASHBOARD SECTION */
+.milan-section {
+  background: var(--milan-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--milan-gray-200);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.milan-section__header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--milan-gray-200);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.milan-section__title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--milan-text);
+  letter-spacing: 0.3px;
+}
+
+.milan-section__body {
+  padding: 24px;
+}
+
+/* =========================================
+   ORDERS TABLE
+   ========================================= */
+.milan-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.milan-table th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--milan-gray-600);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 16px;
+  background: var(--milan-gray-100);
+  text-align: left;
+  border-bottom: 1px solid var(--milan-gray-200);
+}
+
+.milan-table td {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--milan-text);
+  border-bottom: 1px solid var(--milan-gray-100);
+  vertical-align: middle;
+}
+
+.milan-table tr:last-child td {
+  border-bottom: none;
+}
+
+.milan-table tr:hover td {
+  background: var(--milan-off-white);
+}
+
+/* Status badges */
+.milan-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.milan-badge--processing {
+  background: rgba(52,152,219,0.12);
+  color: #1a6b9a;
+}
+
+.milan-badge--completed {
+  background: rgba(39,174,96,0.12);
+  color: #1a6b42;
+}
+
+.milan-badge--pending {
+  background: rgba(201,169,110,0.15);
+  color: #7a5c16;
+}
+
+.milan-badge--cancelled {
+  background: rgba(192,57,43,0.1);
+  color: #7a1c16;
+}
+
+/* =========================================
+   ACCOUNT DETAILS FORM
+   ========================================= */
+.milan-account-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.milan-account-grid .milan-field--full {
+  grid-column: 1 / -1;
+}
+
+/* =========================================
+   ADDRESS CARDS
+   ========================================= */
+.milan-address-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.milan-address-card {
+  background: var(--milan-gray-100);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  border: 1.5px solid var(--milan-gray-200);
+  transition: var(--transition);
+}
+
+.milan-address-card:hover {
+  border-color: var(--milan-teal);
+  box-shadow: var(--shadow-sm);
+}
+
+.milan-address-card__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--milan-teal);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.milan-address-card__body {
+  font-size: 14px;
+  color: var(--milan-gray-600);
+  line-height: 1.7;
+  min-height: 80px;
+}
+
+.milan-address-card__empty {
+  color: var(--milan-gray-400);
+  font-style: italic;
+  font-size: 13px;
+}
+
+.milan-address-card__actions {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--milan-gray-200);
+}
+
+/* =========================================
+   DOWNLOADS
+   ========================================= */
+.milan-download-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--milan-gray-100);
+  border: 1px solid var(--milan-gray-200);
+  margin-bottom: 12px;
+  transition: var(--transition);
+}
+
+.milan-download-item:hover {
+  border-color: var(--milan-teal);
+  background: var(--milan-off-white);
+}
+
+.milan-download-item__icon {
+  width: 42px;
+  height: 42px;
+  background: var(--milan-teal);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: white;
+}
+
+.milan-download-item__info { flex: 1; }
+.milan-download-item__name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--milan-text);
+}
+
+.milan-download-item__meta {
+  font-size: 12px;
+  color: var(--milan-gray-600);
+  margin-top: 2px;
+}
+
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+.milan-empty {
+  text-align: center;
+  padding: 48px 24px;
+}
+
+.milan-empty__icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 16px;
+  color: var(--milan-gray-400);
+}
+
+.milan-empty__text {
+  font-size: 15px;
+  color: var(--milan-gray-600);
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   ADMIN PANEL - Customer Requests
+   ========================================= */
+.milan-admin-wrap {
+  padding: 20px;
+}
+
+.milan-admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.milan-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.milan-admin-table th {
+  background: var(--milan-teal);
+  color: var(--milan-white);
+  padding: 12px 16px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.milan-admin-table td {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  border-bottom: 1px solid var(--milan-gray-100);
+  vertical-align: middle;
+}
+
+.milan-admin-table tr:hover td { background: var(--milan-off-white); }
+
+.milan-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.milan-status-dot--pending  { background: #e6a817; }
+.milan-status-dot--approved { background: var(--milan-success); }
+.milan-status-dot--rejected { background: var(--milan-error); }
+
+/* =========================================
+   PENDING APPROVAL PAGE
+   ========================================= */
+.milan-pending-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--milan-teal);
+}
+
+.milan-pending-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 52px 48px;
+  max-width: 540px;
+  margin: auto;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.milan-pending-card__icon {
+  width: 72px;
+  height: 72px;
+  background: rgba(26,71,69,0.08);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  color: var(--milan-teal);
+}
+
+.milan-pending-card__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--milan-teal);
+  margin-bottom: 12px;
+}
+
+.milan-pending-card__text {
+  font-size: 14.5px;
+  color: var(--milan-gray-600);
+  line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 900px) {
+  .milan-login-card,
+  .milan-forgot-card {
+    margin: 30px;
+    width: calc(100% - 60px);
+  }
+
+  .milan-dashboard { flex-direction: column; }
+  .milan-sidebar { width: 100%; height: auto; position: relative; }
+
+  .milan-main__content { padding: 20px 16px; }
+  .milan-main__header { padding: 16px 20px; }
+
+  .milan-account-grid,
+  .milan-address-grid { grid-template-columns: 1fr; }
+
+  .milan-form-row--2,
+  .milan-form-row--3,
+  .milan-form-row--4 { grid-template-columns: 1fr; }
+
+  .milan-register-card { padding: 30px 20px; }
+
+  .milan-stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .milan-nav { padding: 0 16px; }
+  .milan-nav__left { gap: 16px; }
+  .milan-stats-grid { grid-template-columns: 1fr; }
+}
+
+/* =========================================
+   ASTRA THEME OVERRIDES
+   These rules neutralise Astra's default
+   container, sidebar, padding and title
+   behaviour on Milan auth + account pages.
+   ========================================= */
+
+/* ── 1. Kill every Astra content wrapper constraint ── */
+.milan-auth-page .ast-container,
+.milan-auth-page #primary,
+.milan-auth-page #content,
+.milan-auth-page .site-content,
+.milan-auth-page .entry-content,
+.milan-auth-page .post-content,
+.milan-auth-page .ast-article-single,
+.milan-register-page .ast-container,
+.milan-register-page #primary,
+.milan-register-page #content,
+.milan-register-page .site-content,
+.milan-register-page .entry-content,
+.milan-register-page .post-content,
+.milan-register-page .ast-article-single {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+}
+
+/* ── 2. Hide page title & breadcrumbs Astra generates ── */
+.milan-auth-page .entry-header,
+.milan-auth-page .entry-title,
+.milan-auth-page .ast-breadcrumbs-wrap,
+.milan-auth-page .ast-page-title-wrap,
+.milan-register-page .entry-header,
+.milan-register-page .entry-title,
+.milan-register-page .ast-breadcrumbs-wrap,
+.milan-register-page .ast-page-title-wrap {
+  display: none !important;
+}
+
+/* ── 3. Remove top padding Astra adds to #content ── */
+.milan-auth-page #content.site-content,
+.milan-register-page #content.site-content {
+  padding-top: 0 !important;
+}
+
+/* ── 4. Background of the whole page body ── */
+.milan-auth-page,
+.milan-auth-page .site,
+.milan-auth-page #page {
+  background: var(--milan-teal) !important;
+}
+
+.milan-register-page,
+.milan-register-page .site,
+.milan-register-page #page {
+  background: var(--milan-off-white) !important;
+}
+
+/* ── 5 & 6. Auth/Register hero — layout now handled by
+   self-contained <style> blocks inside each page template.
+   No 100vw breakout needed (was causing Astra overflow clipping). */
+
+/* ── 7. Login card — used only if .milan-auth-hero layout is active ── */
+.milan-login-card {
+  position: relative;
+  z-index: 2;
+  background: var(--milan-teal);
+  width: 395px;
+  min-width: 320px;
+  padding: 48px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  margin: 60px 0 60px 60px;
+  border-radius: 6px;
+}
+
+/* ── 8. Dashboard: neutralise Astra on account pages ── */
+.woocommerce-account .ast-container,
+.woocommerce-account #primary,
+.woocommerce-account #content,
+.woocommerce-account .site-content,
+.woocommerce-account .ast-article-single,
+.woocommerce-account .entry-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+  background: var(--milan-off-white) !important;
+}
+
+.woocommerce-account #content.site-content { padding-top: 0 !important; }
+
+/* ── 9. Responsive login card on mobile ── */
+@media (max-width: 680px) {
+  .milan-login-card {
+    width: calc(100% - 32px) !important;
+    margin: 24px 16px !important;
+  }
+}
